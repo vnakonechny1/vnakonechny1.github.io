@@ -42,5 +42,5 @@ The page uses A4 print styles, hides the button and animations on print, and avo
 ## Notes on the data
 
 The content is built from two sources only — your LinkedIn profile and a personal context document — plus the
-real projects found in your local code (VoiceGen, SOFTILNYA, Plans Manager, Vorkera). No fake companies, dates,
+real projects found in your local code (VoiceGen, SOFTILNYA, Plans Manager, TextVoice CLI). No fake companies, dates,
 metrics or achievements were added.

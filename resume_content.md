@@ -6,7 +6,7 @@
 - Work mode: Remote · Hybrid · On-site
 - Email: vadnak2019@gmail.com
 - Telegram: @sckamerochok (https://t.me/sckamerochok)
-- LinkedIn: linkedin.com/in/vadym-nakonechnyi *(placeholder — add exact URL)*
+- LinkedIn: https://www.linkedin.com/in/вадим-наконечний-46271037a
 - Portfolio: https://vnakonechny1.github.io
 - GitHub: github.com/vnakonechny1
 
@@ -62,7 +62,7 @@ hierarchy of tables, folders and rows.
 - Modular architecture (data / view / storage) with smoke & unit tests
 - **Stack:** Python, Tkinter, tksheet, JSON
 
-### Vorkera — Bulk Script & Voice Generator
+### TextVoice CLI — Bulk Script & Voice Generator
 A command-line tool for mass-producing video scripts and voiceovers from a list of titles, built to survive
 failures and run unattended at scale.
 - Python CLI on the OpenAI Responses API and ElevenLabs API
@@ -78,7 +78,7 @@ failures and run unattended at scale.
 ### Founder / Builder — Automated Content Systems
 *Self-employed · Remote · Oct 2025 – Present*
 Build and ship local automation tools for content production, video workflows, AI-assisted scripting and voice
-generation — the work behind VoiceGen, SOFTILNYA and Vorkera.
+generation — the work behind VoiceGen, SOFTILNYA and TextVoice CLI.
 - Designed automated content-production workflows and YouTube content systems
 - Built AI voice generation, script generation and video-processing automation
 - Focused on cost optimization and repeatable, system-driven media output
