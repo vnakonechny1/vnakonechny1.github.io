@@ -1,0 +1,492 @@
+/* ============================================================
+   Vadym Nakonechnyi — Resume
+   Minimal, modern, single accent color. Print/PDF ready.
+   ============================================================ */
+
+:root {
+  --accent: #5b54e6;          /* single strong accent */
+  --accent-soft: #ecebfd;
+  --accent-ink: #3e38b8;
+
+  --ink: #16161a;             /* primary text */
+  --ink-soft: #4a4a55;        /* secondary text */
+  --ink-faint: #8a8a96;       /* meta text */
+
+  --bg: #f7f7f5;              /* page background */
+  --surface: #ffffff;         /* cards */
+  --line: #e8e8e6;            /* hairlines */
+
+  --radius: 14px;
+  --radius-sm: 999px;
+  --shadow: 0 1px 2px rgba(20,20,30,.04), 0 8px 24px rgba(20,20,30,.05);
+  --shadow-hover: 0 2px 6px rgba(20,20,30,.06), 0 16px 40px rgba(91,84,230,.10);
+
+  --maxw: 880px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: #eceafc;
+  line-height: 1.6;
+  font-size: 15px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Luna shimmering background ---------- */
+/* Soft, moonlit, iridescent pastels that slowly drift & shift hue. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -2;
+  background:
+    radial-gradient(42% 52% at 18% 22%, #c4b5fd 0%, transparent 60%),
+    radial-gradient(46% 56% at 82% 18%, #a5b4fc 0%, transparent 62%),
+    radial-gradient(52% 52% at 78% 82%, #fbcfe8 0%, transparent 60%),
+    radial-gradient(48% 52% at 22% 84%, #bae6fd 0%, transparent 62%),
+    radial-gradient(60% 60% at 50% 50%, #ddd6fe 0%, transparent 72%);
+  background-color: #eceafc;
+  filter: saturate(1.08);
+  animation: lunaDrift 26s ease-in-out infinite alternate;
+}
+/* second layer adds the iridescent "shimmer" sweep */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 40% at 30% 70%, rgba(199,210,254,.55) 0%, transparent 60%),
+    radial-gradient(40% 40% at 70% 30%, rgba(244,194,232,.45) 0%, transparent 60%);
+  mix-blend-mode: screen;
+  animation: lunaShimmer 18s linear infinite;
+}
+@keyframes lunaDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1);      filter: saturate(1.05) hue-rotate(0deg); }
+  50%  { transform: translate3d(2%, -2%, 0) scale(1.08); filter: saturate(1.12) hue-rotate(-12deg); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.05); filter: saturate(1.08) hue-rotate(10deg); }
+}
+@keyframes lunaShimmer {
+  0%   { transform: translate3d(-3%, 0, 0)  rotate(0deg);   opacity: .8; }
+  50%  { transform: translate3d(3%, 2%, 0)  rotate(8deg);   opacity: 1; }
+  100% { transform: translate3d(-3%, 0, 0)  rotate(0deg);   opacity: .8; }
+}
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: var(--maxw);
+  margin: 30px auto;
+  padding: 48px 40px 36px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(86, 74, 168, 0.18), 0 2px 8px rgba(86, 74, 168, 0.06);
+}
+
+.section { margin-top: 38px; }
+
+.section__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  position: relative;
+  padding-left: 16px;
+}
+.section__title::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.name {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+.role {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.tagline {
+  margin-top: 10px;
+  max-width: 30ch;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+}
+.contacts {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  font-size: 13.5px;
+  min-width: 230px;
+}
+.contacts li { display: flex; gap: 10px; }
+.contacts__label {
+  color: var(--ink-faint);
+  min-width: 74px;
+  font-weight: 500;
+}
+.contacts a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.contacts a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Summary ---------- */
+.summary {
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 72ch;
+}
+
+/* ---------- Tags ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: transform .18s ease, border-color .18s ease, color .18s ease, background .18s ease;
+}
+.tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.tags--stack .tag { font-weight: 600; }
+
+/* ---------- Featured cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: #dcdbf6;
+}
+.card:hover::after { opacity: 1; }
+.card__head { margin-bottom: 10px; }
+.card__title { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.card__kind {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.card__desc { color: var(--ink-soft); font-size: 14px; margin-bottom: 12px; }
+.card__points { list-style: none; display: grid; gap: 6px; margin-bottom: 14px; }
+.card__points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.card__points li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 9px;
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: .55;
+}
+
+/* screenshot inside a project card */
+.card__shot {
+  display: block;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b0c14;
+  line-height: 0;
+}
+.card__shot img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform .35s ease;
+}
+.card:hover .card__shot img { transform: scale(1.03); }
+
+/* ---------- Screenshot gallery ---------- */
+.gallery__note { color: var(--ink-soft); font-size: 13.5px; margin-bottom: 14px; }
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.shot { margin: 0; }
+.shot a {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b0c14;
+  box-shadow: var(--shadow);
+  line-height: 0;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.shot a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #dcdbf6;
+}
+.shot img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.shot figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ---------- Experience ---------- */
+.timeline { display: grid; gap: 4px; }
+.job {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.job:last-child { border-bottom: none; }
+.job__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.job__title { font-size: 16px; font-weight: 700; }
+.job__meta { font-size: 12.5px; color: var(--ink-faint); white-space: nowrap; }
+.job__desc { color: var(--ink-soft); font-size: 14px; margin-top: 6px; max-width: 78ch; }
+.job__points { list-style: none; display: grid; gap: 5px; margin-top: 8px; }
+.job__points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.job__points li::before {
+  content: "–";
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 32px;
+}
+.skills__title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+/* ---------- Education ---------- */
+.edu__title { font-size: 16px; font-weight: 700; }
+.edu__meta { color: var(--accent-ink); font-weight: 600; font-size: 13.5px; margin-top: 2px; }
+.edu__detail { color: var(--ink-soft); font-size: 13.5px; margin-top: 4px; }
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 46px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.footer a { color: var(--ink-faint); text-decoration: none; }
+.footer a:hover { color: var(--accent); }
+
+/* ---------- Floating PDF button ---------- */
+.pdf-btn {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  z-index: 50;
+  padding: 11px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(91,84,230,.35);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.pdf-btn:hover { transform: translateY(-2px); background: var(--accent-ink); box-shadow: 0 10px 26px rgba(91,84,230,.45); }
+
+/* ---------- Reveal animation ---------- */
+/* Visible by default (no-JS / print / odd renderers). JS opts into the fade-in. */
+.reveal { transition: opacity .6s ease, transform .6s ease; }
+.js .reveal { opacity: 0; transform: translateY(14px); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  body::before, body::after { animation: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .page { padding: 36px 18px 30px; }
+  .name { font-size: 30px; }
+  .header { flex-direction: column; gap: 22px; }
+  .contacts { min-width: 0; }
+  .cards { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; gap: 18px; }
+  .job__head { flex-direction: column; gap: 2px; }
+  .job__meta { white-space: normal; }
+}
+
+/* ============================================================
+   PRINT / PDF  (A4)
+   ============================================================ */
+@page { size: A4; margin: 14mm 14mm; }
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --shadow: none;
+    --shadow-hover: none;
+  }
+  html, body { background: #fff; font-size: 10.6px; line-height: 1.42; }
+
+  /* drop the animated luna background & frosted sheet for clean print */
+  body::before, body::after { display: none !important; }
+  .page {
+    background: #fff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .no-print, .pdf-btn { display: none !important; }
+
+  /* screenshots: keep them, force exact colors, never split an image */
+  .card__shot, .shot a, .shot img, .card__shot img, .gallery {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .card__shot img { height: 120px; }
+  .shot img { height: 150px; }
+  .shot, .card__shot { break-inside: avoid; page-break-inside: avoid; }
+  .gallery { gap: 10px; }
+  .gallery__note { font-size: 10px; }
+
+  /* kill all motion/animation for clean rendering */
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  * { transition: none !important; animation: none !important; }
+
+  .page { max-width: 100%; margin: 0; padding: 0; }
+
+  .section { margin-top: 16px; }
+  .section__title { margin-bottom: 9px; font-size: 10px; }
+
+  .header { padding-bottom: 14px; gap: 18px; }
+  .name { font-size: 26px; }
+  .role { font-size: 12.5px; }
+  .tagline { font-size: 11px; }
+  .contacts { gap: 4px; font-size: 10.5px; }
+  .contacts a { border: none; }
+
+  .summary { font-size: 10.6px; }
+
+  /* keep accent colors in PDF */
+  .tag, .card, .footer, .section__title::before, .card::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .tag { padding: 3px 9px; font-size: 9.6px; }
+  .card:hover, .tag:hover { transform: none; box-shadow: none; }
+
+  .cards { gap: 10px; }
+  .card { padding: 13px 14px; box-shadow: none; border: 1px solid var(--line); }
+  .card::after { opacity: 1; } /* keep the accent bar */
+  .card__title { font-size: 14px; }
+  .card__desc, .card__points li { font-size: 10.4px; }
+
+  .job { padding: 10px 0; }
+  .job__title { font-size: 12.5px; }
+  .job__desc, .job__points li { font-size: 10.4px; }
+
+  .footer { margin-top: 18px; }
+
+  /* avoid ugly breaks inside small blocks; let sections flow to keep it compact */
+  .card, .job, .skills__group, .edu { break-inside: avoid; page-break-inside: avoid; }
+  .section__title { break-after: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}
