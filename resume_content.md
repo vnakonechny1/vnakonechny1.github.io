@@ -33,6 +33,7 @@ FFmpeg · PowerShell · REST APIs · JWT Auth · SaaS · Workflow Automation
 ## Featured Products & Projects
 
 ### VoiceGen — AI Voice Generation SaaS
+Live: https://voicegenerik.com
 A production-grade full-stack SaaS that turns text into AI speech and speech into text, sold as a self-service
 subscription product with humanized voiceover, batch processing and a referral program.
 - Next.js 14 + TypeScript frontend and API, PostgreSQL via Prisma (13-table schema)
