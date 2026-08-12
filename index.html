@@ -71,28 +71,28 @@
       <div class="cards">
 
         <article class="card">
-          <a class="card__shot" href="assets/voicegen-dashboard.png" target="_blank" rel="noopener" title="Open full screenshot">
-            <img src="assets/voicegen-dashboard.png" alt="VoiceGen SaaS — user dashboard with token balance and history" loading="lazy" />
+          <a class="card__shot" href="assets/voicegen-home.jpg" target="_blank" rel="noopener" title="Open full screenshot">
+            <img src="assets/voicegen-home.jpg" alt="VoiceGen SaaS — landing page with feature overview" loading="lazy" />
           </a>
           <div class="card__head">
             <h3 class="card__title">VoiceGen</h3>
             <span class="card__kind">AI Voice Generation SaaS</span>
           </div>
           <p class="card__desc">
-            A production-grade full-stack SaaS that turns text into AI speech and sells it as a self-service product:
-            users register, top up a balance, generate audio and manage their history.
+            A production-grade full-stack SaaS that turns text into AI speech and speech into text, sold as a
+            self-service subscription product with humanized voiceover, batch processing and a referral program.
           </p>
           <ul class="card__points">
-            <li>Next.js 14 + TypeScript frontend and API, PostgreSQL via Prisma (8-table schema)</li>
-            <li>JWT authentication, bcrypt hashing and a hardened password-reset flow</li>
-            <li>Token / credit billing with FIFO expiring buckets and a full transaction ledger</li>
-            <li>WayForPay payments with HMAC signature verification and idempotent webhooks</li>
-            <li>ElevenLabs integration with multi-key allocation and per-minute rate limiting</li>
-            <li>Multilingual UI (EN / UK / RU) and per-user generation history</li>
+            <li>Next.js 14 + TypeScript frontend and API, PostgreSQL via Prisma (13-table schema)</li>
+            <li>Pluggable multi-provider TTS engine — Cartesia (732 voices, 21 languages) as primary, with self-hosted Chatterbox and Piper behind the same interface</li>
+            <li>Humanize mode (OpenAI rewrite + ElevenLabs Flash) and self-hosted Whisper speech-to-text, both plan-gated</li>
+            <li>Batch generation (up to 30 files at once) and a no-signup free tier with a daily character quota</li>
+            <li>WayForPay recurring subscriptions with a daily billing-sync cron reconciling renewals and cancellations</li>
+            <li>Built-in referral program (15% lifetime commission) and an internal admin panel for users, plans and staff</li>
           </ul>
           <div class="tags">
             <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span>
-            <span class="tag">Prisma</span><span class="tag">JWT</span><span class="tag">WayForPay</span><span class="tag">ElevenLabs</span>
+            <span class="tag">Prisma</span><span class="tag">Cartesia</span><span class="tag">WayForPay</span><span class="tag">Whisper</span>
           </div>
         </article>
 
@@ -172,23 +172,31 @@
       <p class="gallery__note">Real screenshots captured from the running applications. Click any image to open it full-size.</p>
       <div class="gallery">
         <figure class="shot">
-          <a href="assets/voicegen-dashboard.png" target="_blank" rel="noopener"><img src="assets/voicegen-dashboard.png" alt="VoiceGen — dashboard with token balance, transactions and generation history" loading="lazy" /></a>
+          <a href="assets/voicegen-dashboard.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-dashboard.jpg" alt="VoiceGen — dashboard with token balance, transactions and generation history" loading="lazy" /></a>
           <figcaption>VoiceGen — dashboard: token balance, transaction ledger &amp; recent generations</figcaption>
         </figure>
         <figure class="shot">
-          <a href="assets/voicegen-tts.png" target="_blank" rel="noopener"><img src="assets/voicegen-tts.png" alt="VoiceGen — text-to-speech generation interface" loading="lazy" /></a>
-          <figcaption>VoiceGen — text-to-speech editor with live token cost</figcaption>
+          <a href="assets/voicegen-tts.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-tts.jpg" alt="VoiceGen — text-to-speech generation result with audio player" loading="lazy" /></a>
+          <figcaption>VoiceGen — text-to-speech editor: 700+ voices across 21 languages</figcaption>
         </figure>
         <figure class="shot">
-          <a href="assets/voicegen-history.png" target="_blank" rel="noopener"><img src="assets/voicegen-history.png" alt="VoiceGen — generation history table" loading="lazy" /></a>
+          <a href="assets/voicegen-humanize.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-humanize.jpg" alt="VoiceGen — Humanize voiceover mode" loading="lazy" /></a>
+          <figcaption>VoiceGen — Humanize mode: natural pauses, emphasis and tone</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/voicegen-speech-to-text.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-speech-to-text.jpg" alt="VoiceGen — speech-to-text transcription" loading="lazy" /></a>
+          <figcaption>VoiceGen — speech-to-text (self-hosted Whisper transcription)</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/voicegen-history.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-history.jpg" alt="VoiceGen — generation history table" loading="lazy" /></a>
           <figcaption>VoiceGen — generation history (voice, tokens, status, audio)</figcaption>
         </figure>
         <figure class="shot">
-          <a href="assets/voicegen-pricing.png" target="_blank" rel="noopener"><img src="assets/voicegen-pricing.png" alt="VoiceGen — pricing plans" loading="lazy" /></a>
-          <figcaption>VoiceGen — token plans &amp; checkout</figcaption>
+          <a href="assets/voicegen-pricing.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-pricing.jpg" alt="VoiceGen — subscription pricing plans" loading="lazy" /></a>
+          <figcaption>VoiceGen — subscription plans with per-feature gating</figcaption>
         </figure>
         <figure class="shot">
-          <a href="assets/voicegen-login.png" target="_blank" rel="noopener"><img src="assets/voicegen-login.png" alt="VoiceGen — sign-in with multilingual UI" loading="lazy" /></a>
+          <a href="assets/voicegen-register.jpg" target="_blank" rel="noopener"><img src="assets/voicegen-register.jpg" alt="VoiceGen — sign-up with multilingual UI" loading="lazy" /></a>
           <figcaption>VoiceGen — authentication (EN / UK / RU UI)</figcaption>
         </figure>
         <figure class="shot">

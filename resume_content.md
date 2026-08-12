@@ -33,15 +33,16 @@ FFmpeg · PowerShell · REST APIs · JWT Auth · SaaS · Workflow Automation
 ## Featured Products & Projects
 
 ### VoiceGen — AI Voice Generation SaaS
-A production-grade full-stack SaaS that turns text into AI speech and sells it as a self-service product:
-users register, top up a balance, generate audio and manage their history.
-- Next.js 14 + TypeScript frontend and API, PostgreSQL via Prisma (8-table schema)
-- JWT authentication, bcrypt hashing and a hardened password-reset flow
-- Token / credit billing with FIFO expiring buckets and a full transaction ledger
-- WayForPay payments with HMAC signature verification and idempotent webhooks
-- ElevenLabs integration with multi-key allocation and per-minute rate limiting
-- Multilingual UI (EN / UK / RU) and per-user generation history
-- **Stack:** Next.js, TypeScript, PostgreSQL, Prisma, JWT, WayForPay, ElevenLabs
+A production-grade full-stack SaaS that turns text into AI speech and speech into text, sold as a self-service
+subscription product with humanized voiceover, batch processing and a referral program.
+- Next.js 14 + TypeScript frontend and API, PostgreSQL via Prisma (13-table schema)
+- Pluggable multi-provider TTS engine — Cartesia (732 voices, 21 languages) as primary, with self-hosted Chatterbox and Piper behind the same interface
+- Humanize mode (OpenAI rewrite + ElevenLabs Flash) and self-hosted Whisper speech-to-text, both plan-gated
+- Batch generation (up to 30 files at once) and a no-signup free tier with a daily character quota
+- WayForPay recurring subscriptions with a daily billing-sync cron reconciling renewals and cancellations
+- Built-in referral program (15% lifetime commission) and an internal admin panel for users, plans and staff
+- Multilingual UI (EN / UK / RU)
+- **Stack:** Next.js, TypeScript, PostgreSQL, Prisma, Cartesia, WayForPay, Whisper
 
 ### SOFTILNYA — AI Content Automation Factory
 An end-to-end pipeline that produces faceless YouTube videos automatically — from a single config it writes the
